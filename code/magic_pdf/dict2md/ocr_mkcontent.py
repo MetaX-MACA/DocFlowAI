@@ -256,6 +256,7 @@ def para_to_standard_format_v2(para_block, img_buket_path, page_idx, drop_reason
         }
     elif para_type == BlockType.Image:
         para_content = {'type': 'image', 'img_path': '', 'img_caption': [], 'img_footnote': []}
+        figure_desc = None
         for block in para_block['blocks']:
             if block['type'] == BlockType.ImageBody:
                 for line in block['lines']:
@@ -263,10 +264,13 @@ def para_to_standard_format_v2(para_block, img_buket_path, page_idx, drop_reason
                         if span['type'] == ContentType.Image:
                             if span.get('image_path', ''):
                                 para_content['img_path'] = join_path(img_buket_path, span['image_path'])
+                                figure_desc = span.get('figure_desc')
             if block['type'] == BlockType.ImageCaption:
                 para_content['img_caption'].append(merge_para_with_text(block))
             if block['type'] == BlockType.ImageFootnote:
                 para_content['img_footnote'].append(merge_para_with_text(block))
+        if isinstance(figure_desc, str) and figure_desc.strip():
+            para_content['figure_desc'] = figure_desc
     elif para_type == BlockType.Table:
         para_content = {'type': 'table', 'img_path': '', 'table_caption': [], 'table_footnote': []}
         for block in para_block['blocks']:
