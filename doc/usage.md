@@ -48,6 +48,21 @@ magic-pdf -p {some_pdf} -o {some_output_dir} -t dolphin  -fv True
 └── some_pdf_content_list.json           # 按阅读顺序排列的富文本JSON
 ```
 
+启用 `-fv True` 后，如果图片有模型生成的描述，`*_content_list.json` 中对应的
+`image` 条目会包含 `figure_desc`。原文图注仍保存在 `img_caption` 中。
+下面的示例中，图注来自原文，折线走势由模型描述。没有描述时会省略 `figure_desc`。
+
+```json
+{
+  "type": "image",
+  "img_path": "images/chart.jpg",
+  "img_caption": ["图一"],
+  "img_footnote": [],
+  "figure_desc": "折线在三月达到峰值",
+  "page_idx": 2
+}
+```
+
 在Docker容器内运行四个脚本命令，验证工具是否运行正常
 ```shell
 cd /code
